@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reshuffle — Refined Products &amp; Biofuels</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0a1628;
+  --navy-light: #132038;
+  --navy-mid: #1a2d4a;
+  --white: #f0f2f5;
+  --white-dim: #8899b0;
+  --gold: #c9a84c;
+  --gold-dim: rgba(201,168,76,0.3);
+  --teal: #2ec4b6;
+  --teal-dim: rgba(46,196,182,0.25);
+  --red-accent: #e74c3c;
+  --transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Navigation dots ── */
+#nav {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.nav-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--white-dim);
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-dot:hover { border-color: var(--gold); transform: scale(1.3); }
+.nav-dot.active { background: var(--gold); border-color: var(--gold); }
+.nav-dot .tooltip {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--navy-mid);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.nav-dot:hover .tooltip { opacity: 1; }
+
+/* ── Arrow buttons ── */
+.arrow-btn {
+  position: fixed;
+  bottom: 2.5rem;
+  z-index: 100;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--white);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  backdrop-filter: blur(8px);
+}
+.arrow-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+#prevBtn { left: calc(50% - 60px); }
+#nextBtn { left: calc(50% + 12px); }
+.arrow-btn:disabled { opacity: 0.2; cursor: default; pointer-events: none; }
+
+/* ── Section counter ── */
+#counter {
+  position: fixed;
+  bottom: 2.8rem;
+  left: 2rem;
+  font-size: 13px;
+  color: var(--white-dim);
+  letter-spacing: 2px;
+  z-index: 100;
+}
+
+/* ── Slide wrapper ── */
+#slides {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 6rem;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  pointer-events: none;
+}
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ── Typography ── */
+.slide-inner { max-width: 1200px; width: 100%; }
+h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  line-height: 1.15;
+}
+h2 {
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-weight: 300;
+  color: var(--white-dim);
+  margin-bottom: 2.5rem;
+  line-height: 1.4;
+}
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.accent { color: var(--gold); }
+.teal { color: var(--teal); }
+p, li {
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  line-height: 1.7;
+  color: var(--white-dim);
+}
+li { margin-bottom: 0.35rem; list-style: none; padding-left: 1.2rem; position: relative; }
+li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.65em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ── Section 1: Scattered Nodes ── */
+.nodes-container {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  margin-top: 1.5rem;
+}
+.node {
+  position: absolute;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.8s ease;
+}
+.slide.active .node { opacity: 1; }
+.node-refinery { background: var(--navy-mid); border: 2px solid var(--gold-dim); }
+.node-terminal { background: var(--navy-mid); border: 2px solid var(--teal-dim); }
+.node-truck { background: var(--navy-mid); border: 2px solid rgba(255,255,255,0.15); }
+.node-label {
+  position: absolute;
+  bottom: -22px;
+  font-size: 10px;
+  color: var(--white-dim);
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+.disconnected-line {
+  position: absolute;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+  transform-origin: left center;
+  opacity: 0;
+  transition: opacity 1s ease 0.8s;
+}
+.slide.active .disconnected-line { opacity: 1; }
+
+/* Stats row */
+.stats-row {
+  display: flex;
+  gap: 3rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--white-dim);
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── Section 2: Three Phases ── */
+.phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.phase-card {
+  background: var(--navy-light);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s;
+}
+.phase-card:hover { border-color: var(--gold-dim); }
+.slide.active .phase-card { opacity: 1; transform: translateY(0); }
+.slide.active .phase-card:nth-child(1) { transition-delay: 0.1s; }
+.slide.active .phase-card:nth-child(2) { transition-delay: 0.3s; }
+.slide.active .phase-card:nth-child(3) { transition-delay: 0.5s; }
+.phase-era {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+}
+.phase-card h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  color: var(--white);
+}
+.phase-card.highlight {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--navy-light), rgba(201,168,76,0.08));
+}
+.phase-card.highlight .phase-era { color: var(--gold); }
+.power-badge {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.power-vendor { background: rgba(231,76,60,0.15); color: #e74c3c; }
+.power-fragmented { background: rgba(255,255,255,0.08); color: var(--white-dim); }
+.power-coordinator { background: rgba(201,168,76,0.2); color: var(--gold); }
+
+/* ── Section 3: Coordination comparison ── */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 0;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+.comp-col {
+  background: var(--navy-light);
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.6s ease;
+}
+.slide.active .comp-col { opacity: 1; transform: scale(1); }
+.slide.active .comp-col:nth-child(1) { transition-delay: 0.2s; }
+.slide.active .comp-col:nth-child(3) { transition-delay: 0.4s; }
+.comp-col.old { border-color: rgba(231,76,60,0.2); }
+.comp-col.new { border-color: var(--gold-dim); background: linear-gradient(135deg, var(--navy-light), rgba(201,168,76,0.05)); }
+.comp-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--white-dim);
+  letter-spacing: 0.1em;
+}
+.comp-col h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.comp-col.old h4 { color: var(--red-accent); }
+.comp-col.new h4 { color: var(--gold); }
+.comp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.88rem;
+  color: var(--white-dim);
+  line-height: 1.5;
+}
+.comp-icon { flex-shrink: 0; margin-top: 2px; font-size: 14px; }
+.flow-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1rem;
+  justify-content: center;
+}
+.flow-node {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--white-dim);
+}
+.flow-node.center-node {
+  background: linear-gradient(135deg, var(--gold-dim), rgba(46,196,182,0.2));
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+}
+.flow-arrow { display: flex; align-items: center; color: var(--gold-dim); font-size: 16px; }
+
+/* ── Section 4: Pyramid ── */
+.pyramid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 2rem;
+  align-items: center;
+}
+.pyramid-level {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s ease;
+  width: 100%;
+  max-width: 800px;
+}
+.slide.active .pyramid-level { opacity: 1; transform: translateX(0); }
+.slide.active .pyramid-level:nth-child(1) { transition-delay: 0.5s; }
+.slide.active .pyramid-level:nth-child(2) { transition-delay: 0.3s; }
+.slide.active .pyramid-level:nth-child(3) { transition-delay: 0.1s; }
+.level-auto {
+  background: var(--navy-light);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.level-coord {
+  background: linear-gradient(135deg, var(--navy-light), rgba(201,168,76,0.1));
+  border: 1px solid var(--gold-dim);
+}
+.level-learn {
+  background: linear-gradient(135deg, var(--navy-light), rgba(46,196,182,0.1));
+  border: 1px solid var(--teal-dim);
+}
+.level-num {
+  font-size: 2rem;
+  font-weight: 700;
+  min-width: 50px;
+  text-align: center;
+}
+.level-auto .level-num { color: var(--white-dim); }
+.level-coord .level-num { color: var(--gold); }
+.level-learn .level-num { color: var(--teal); }
+.level-content h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--white);
+}
+.level-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+}
+.tag-stakes { background: rgba(255,255,255,0.08); color: var(--white-dim); }
+.tag-compete { background: rgba(201,168,76,0.2); color: var(--gold); }
+.tag-moat { background: rgba(46,196,182,0.2); color: var(--teal); }
+
+/* ── Section 5: Dual Identity ── */
+.molecule-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.molecule-center {
+  position: relative;
+  width: 120px; height: 120px;
+  display: flex; align-items: center; justify-content: center;
+}
+.molecule-icon {
+  font-size: 64px;
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+.slide.active .molecule-icon { opacity: 1; }
+.identity-card {
+  background: var(--navy-light);
+  border-radius: 12px;
+  padding: 2rem;
+  width: 320px;
+  border: 1px solid rgba(255,255,255,0.06);
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+.slide.active .identity-card { opacity: 1; }
+.slide.active .identity-card.physical { transform: translateX(0); transition-delay: 0.4s; }
+.slide.active .identity-card.regulatory { transform: translateX(0); transition-delay: 0.6s; }
+.identity-card.physical { transform: translateX(-40px); border-color: var(--teal-dim); }
+.identity-card.regulatory { transform: translateX(40px); border-color: var(--gold-dim); }
+.identity-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.8rem; }
+.identity-card.physical h4 { color: var(--teal); }
+.identity-card.regulatory h4 { color: var(--gold); }
+.identity-card p { font-size: 0.88rem; }
+.dual-insight {
+  margin-top: 2rem;
+  text-align: center;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.2rem 2rem;
+  border: 1px solid var(--gold-dim);
+  border-radius: 10px;
+  background: rgba(201,168,76,0.05);
+}
+.dual-insight p {
+  color: var(--gold);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* ── Section 6: Six Layers ── */
+.layers-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.layer-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  background: var(--navy-light);
+  border: 1px solid rgba(255,255,255,0.04);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+  cursor: default;
+}
+.layer-bar.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.layer-num {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 30px;
+}
+.layer-bar h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.15rem;
+}
+.layer-bar p {
+  font-size: 0.8rem;
+  margin: 0;
+}
+.layer-hint {
+  text-align: center;
+  margin-top: 1.2rem;
+  font-size: 0.78rem;
+  color: var(--white-dim);
+  opacity: 0;
+  transition: opacity 0.5s ease 0.3s;
+}
+.slide.active .layer-hint { opacity: 1; }
+.layer-hint.done { color: var(--gold); }
+
+/* ── Section 7: Art of the Possible ── */
+.timeline-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.timeline-col {
+  background: var(--navy-light);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  border: 1px solid rgba(255,255,255,0.04);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.7s ease;
+}
+.slide.active .timeline-col { opacity: 1; transform: translateY(0); }
+.slide.active .timeline-col:nth-child(1) { transition-delay: 0.1s; }
+.slide.active .timeline-col:nth-child(2) { transition-delay: 0.3s; }
+.slide.active .timeline-col:nth-child(3) { transition-delay: 0.5s; }
+.timeline-col.col-today { opacity: 0.55; }
+.slide.active .timeline-col.col-today { opacity: 0.55; }
+.timeline-col.col-near {
+  border-color: var(--gold-dim);
+  background: linear-gradient(180deg, var(--navy-light), rgba(201,168,76,0.06));
+}
+.timeline-col.col-future {
+  border-color: var(--teal-dim);
+  background: linear-gradient(180deg, var(--navy-light), rgba(46,196,182,0.08));
+}
+.col-tag {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+.col-today .col-tag { color: var(--white-dim); }
+.col-near .col-tag { color: var(--gold); }
+.col-future .col-tag { color: var(--teal); }
+.timeline-col h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+/* ── Section 8: Analogy cards ── */
+.analogy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.analogy-card {
+  background: var(--navy-light);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 1.8rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.slide.active .analogy-card { opacity: 1; transform: translateY(0); }
+.slide.active .analogy-card:nth-child(1) { transition-delay: 0.1s; }
+.slide.active .analogy-card:nth-child(2) { transition-delay: 0.2s; }
+.slide.active .analogy-card:nth-child(3) { transition-delay: 0.3s; }
+.slide.active .analogy-card:nth-child(4) { transition-delay: 0.4s; }
+.analogy-card:hover { border-color: var(--gold-dim); transform: translateY(-4px) !important; }
+.analogy-icon { font-size: 2rem; margin-bottom: 1rem; }
+.analogy-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+.analogy-first {
+  font-size: 0.85rem;
+  color: var(--teal);
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+.analogy-system {
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+.analogy-detail {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.82rem;
+  color: var(--white-dim);
+  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, margin-top 0.3s, padding-top 0.3s;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.analogy-card.expanded .analogy-detail {
+  max-height: 200px;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── Section 9: Strategic question ── */
+.final-section {
+  text-align: center;
+}
+.final-section h1 {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  max-width: 900px;
+  margin: 0 auto 1.5rem;
+}
+.final-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  margin: 2rem auto;
+  opacity: 0;
+  transition: all 0.8s ease 0.3s;
+}
+.slide.active .final-divider { opacity: 1; width: 120px; }
+.final-quote {
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  color: var(--white-dim);
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.final-cta {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.final-badge {
+  padding: 0.7rem 1.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.badge-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+.badge-outline {
+  border: 1px solid var(--white-dim);
+  color: var(--white);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .slide { padding: 3rem 2.5rem; }
+  .phases { grid-template-columns: 1fr; gap: 1rem; }
+  .phase-card { padding: 1.5rem; }
+  .comparison { grid-template-columns: 1fr; gap: 1rem; }
+  .comp-vs { display: none; }
+  .timeline-cols { grid-template-columns: 1fr; gap: 1rem; }
+  .analogy-grid { grid-template-columns: 1fr; }
+  .molecule-scene { flex-direction: column; gap: 1.5rem; }
+  .identity-card { width: 100%; max-width: 400px; }
+  #nav { right: 1rem; gap: 10px; }
+  .nav-dot { width: 10px; height: 10px; }
+  .pyramid-level { padding: 1rem 1.2rem; gap: 1rem; }
+}
+
+@media (max-width: 768px) {
+  .slide { padding: 2rem 1.5rem; }
+  .stats-row { gap: 1.5rem; }
+  h1 { margin-bottom: 0.3rem; }
+  h2 { margin-bottom: 1.5rem; }
+}
+
+/* ── Keyboard focus ── */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Navigation dots -->
+<nav id="nav"></nav>
+
+<!-- Arrow buttons -->
+<button class="arrow-btn" id="prevBtn" aria-label="Previous section">&#8592;</button>
+<button class="arrow-btn" id="nextBtn" aria-label="Next section">&#8594;</button>
+
+<!-- Counter -->
+<div id="counter"></div>
+
+<!-- Slides -->
+<div id="slides">
+
+  <!-- ═══════ SECTION 1: The Problem ═══════ -->
+  <section class="slide active" data-title="The Problem">
+    <div class="slide-inner">
+      <h3>The Problem</h3>
+      <h1>A $600B supply chain held together by<br><span class="accent">phone calls and spreadsheets.</span></h1>
+      <h2>Refined products and biofuels coordination is manual, opaque, and fragmented. No one can see the full picture — from refinery tailgate to terminal rack to delivery.</h2>
+      <div class="nodes-container" id="nodesContainer"></div>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num">130+</div><div class="stat-label">US Refineries</div></div>
+        <div class="stat"><div class="stat-num">1,400+</div><div class="stat-label">Terminals</div></div>
+        <div class="stat"><div class="stat-num">1000s</div><div class="stat-label">Daily rack postings</div></div>
+        <div class="stat"><div class="stat-num">0</div><div class="stat-label">Unified visibility</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 2: The Pattern ═══════ -->
+  <section class="slide" data-title="The Pattern">
+    <div class="slide-inner">
+      <h3>The Pattern</h3>
+      <h1>The Reshuffle: <span class="accent">Bundle → Unbundle → Rebundle</span></h1>
+      <h2>Every industry follows this arc. Software did it. Finance did it. Energy supply chains are next.</h2>
+      <div class="phases">
+        <div class="phase-card">
+          <div class="phase-era">1990s – 2010s</div>
+          <h4>Phase 1: Bundled Era</h4>
+          <ul>
+            <li>Monolithic systems owned the value</li>
+            <li>"Buy Oracle/SAP, they do everything"</li>
+            <li>Integration = vendor lock-in</li>
+          </ul>
+          <span class="power-badge power-vendor">Power: Software Vendors</span>
+        </div>
+        <div class="phase-card">
+          <div class="phase-era">2010s – 2020s</div>
+          <h4>Phase 2: Unbundling</h4>
+          <ul>
+            <li>SaaS explosion: best-of-breed</li>
+            <li>47 different systems that don't talk</li>
+            <li>Integration nightmare</li>
+          </ul>
+          <span class="power-badge power-fragmented">Power: Fragmented</span>
+        </div>
+        <div class="phase-card highlight">
+          <div class="phase-era">Now</div>
+          <h4>Phase 3: AI Rebundling</h4>
+          <ul>
+            <li>Keep best-of-breed for each operation</li>
+            <li>AI coordination layer translates between them</li>
+            <li>Dynamic workflows, not hard-coded</li>
+          </ul>
+          <span class="power-badge power-coordinator">Power: The Coordinator</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 3: The Coordination Layer ═══════ -->
+  <section class="slide" data-title="Coordination Layer">
+    <div class="slide-inner">
+      <h3>The Coordination Layer</h3>
+      <h1>From monolithic integration to <span class="accent">intelligent translation.</span></h1>
+      <div class="comparison">
+        <div class="comp-col old">
+          <h4>Old Way: Monolithic Integration</h4>
+          <div class="comp-item"><span class="comp-icon">&#10007;</span> 18–24 month implementation, $5–10M</div>
+          <div class="comp-item"><span class="comp-icon">&#10007;</span> Forces workflows into vendor's model</div>
+          <div class="comp-item"><span class="comp-icon">&#10007;</span> Rigid — hard to add new assets</div>
+          <div class="comp-item"><span class="comp-icon">&#10007;</span> Acquire = rip and replace (12 months)</div>
+        </div>
+        <div class="comp-vs">VS</div>
+        <div class="comp-col new">
+          <h4>New Way: AI Coordination Layer</h4>
+          <div class="comp-item"><span class="comp-icon" style="color:var(--gold)">&#10003;</span> Each operation uses the best tool for the job</div>
+          <div class="comp-item"><span class="comp-icon" style="color:var(--gold)">&#10003;</span> Platform translates in real-time</div>
+          <div class="comp-item"><span class="comp-icon" style="color:var(--gold)">&#10003;</span> Acquire = plug in within 30 days</div>
+          <div class="flow-diagram">
+            <span class="flow-node">Production</span>
+            <span class="flow-arrow">&#8594;</span>
+            <span class="flow-node center-node">AI Layer</span>
+            <span class="flow-arrow">&#8592;</span>
+            <span class="flow-node">Terminal Ops</span>
+            <span class="flow-arrow">&#8592;</span>
+            <span class="flow-node center-node">AI Layer</span>
+            <span class="flow-arrow">&#8594;</span>
+            <span class="flow-node">Trading</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 4: Three Levels of AI Impact ═══════ -->
+  <section class="slide" data-title="AI Impact Levels">
+    <div class="slide-inner">
+      <h3>Three Levels of AI Impact</h3>
+      <h1>Automation is table stakes.<br><span class="accent">Coordination is where you compete.</span></h1>
+      <div class="pyramid">
+        <div class="pyramid-level level-learn">
+          <div class="level-num">3</div>
+          <div class="level-content">
+            <h4>Learning</h4>
+            <p>System gets smarter with every transaction, every asset added. Compounding intelligence that competitors can't replicate.</p>
+            <span class="level-tag tag-moat">Compounding Moat</span>
+          </div>
+        </div>
+        <div class="pyramid-level level-coord">
+          <div class="level-num">2</div>
+          <div class="level-content">
+            <h4>Coordination</h4>
+            <p>Orchestrate across systems, facilities, and portfolios. See the full picture. Optimize molecule flows in real-time.</p>
+            <span class="level-tag tag-compete">This Is Where You Compete</span>
+          </div>
+        </div>
+        <div class="pyramid-level level-auto">
+          <div class="level-num">1</div>
+          <div class="level-content">
+            <h4>Automation</h4>
+            <p>Save time on repetitive tasks. BOL processing, data entry, report generation. Necessary — but everyone will do this.</p>
+            <span class="level-tag tag-stakes">Table Stakes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 5: The Dual-Identity Problem ═══════ -->
+  <section class="slide" data-title="Dual-Identity Problem">
+    <div class="slide-inner">
+      <h3>The Key Insight</h3>
+      <h1>Every molecule has <span class="accent">two identities.</span></h1>
+      <h2>And they flow through completely different systems, tracked by different people, governed by different rules.</h2>
+      <div class="molecule-scene">
+        <div class="identity-card physical">
+          <h4>&#9879; Physical Identity</h4>
+          <p>A gallon of ethanol or biodiesel that must be produced, stored, transported, and blended. Tracked through production systems, terminal management, and logistics platforms.</p>
+        </div>
+        <div class="molecule-center">
+          <div class="molecule-icon">&#9883;</div>
+        </div>
+        <div class="identity-card regulatory">
+          <h4>&#9878; Regulatory Identity</h4>
+          <p>RINs, LCFS credits, carbon intensity scores, and compliance obligations. Tracked through EPA systems, state registries, and trading platforms.</p>
+        </div>
+      </div>
+      <div class="dual-insight">
+        <p>Whoever solves the dual-identity tracking problem controls the coordination layer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 6: The Six Layers ═══════ -->
+  <section class="slide" data-title="Six-Layer Architecture">
+    <div class="slide-inner" style="text-align:center;">
+      <h3>The Data Architecture</h3>
+      <h1>Six layers of <span class="accent">supply chain intelligence.</span></h1>
+      <h2>Each layer builds on the one below. Click to reveal.</h2>
+      <div class="layers-stack" id="layersStack">
+        <div class="layer-bar" data-layer="6">
+          <div class="layer-num">6</div>
+          <div><h4>Transaction Layer</h4><p>Actual flows of product and money</p></div>
+        </div>
+        <div class="layer-bar" data-layer="5">
+          <div class="layer-num">5</div>
+          <div><h4>Contract Layer</h4><p>Agreements between participants</p></div>
+        </div>
+        <div class="layer-bar" data-layer="4">
+          <div class="layer-num">4</div>
+          <div><h4>Participant Layer</h4><p>Who operates at each node — suppliers, buyers, logistics</p></div>
+        </div>
+        <div class="layer-bar" data-layer="3">
+          <div class="layer-num">3</div>
+          <div><h4>Cost / Freight Layer</h4><p>What it costs to move product A → B (tariffs, rates, fees)</p></div>
+        </div>
+        <div class="layer-bar" data-layer="2">
+          <div class="layer-num">2</div>
+          <div><h4>Connectivity Layer</h4><p>How assets connect — pipelines, rail, barge, truck</p></div>
+        </div>
+        <div class="layer-bar" data-layer="1">
+          <div class="layer-num">1</div>
+          <div><h4>Asset Layer</h4><p>Physical infrastructure — refineries, pipelines, terminals, plants</p></div>
+        </div>
+      </div>
+      <div class="layer-hint" id="layerHint">Click anywhere on this slide to reveal layers</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 7: Art of the Possible ═══════ -->
+  <section class="slide" data-title="Art of the Possible">
+    <div class="slide-inner">
+      <h3>The Art of the Possible</h3>
+      <h1>As the portfolio grows, the system gets <span class="accent">exponentially smarter.</span></h1>
+      <div class="timeline-cols">
+        <div class="timeline-col col-today">
+          <div class="col-tag">Today — Limited Visibility</div>
+          <h4>Operate in the Dark</h4>
+          <ul>
+            <li>Operate assets independently</li>
+            <li>Rely on broker relationships</li>
+            <li>React to market moves</li>
+            <li>Manual M&amp;A analysis</li>
+          </ul>
+        </div>
+        <div class="timeline-col col-near">
+          <div class="col-tag">Near-Term — Operational Intelligence</div>
+          <h4>See the Full Picture</h4>
+          <ul>
+            <li>Real-time flow visibility across all facilities</li>
+            <li>Optimize across the portfolio, not just within one asset</li>
+            <li>Identify margin opportunities between facilities</li>
+            <li>Trade based on actual position knowledge</li>
+          </ul>
+        </div>
+        <div class="timeline-col col-future">
+          <div class="col-tag">Future State — Strategic Intelligence</div>
+          <h4>Anticipate &amp; Act</h4>
+          <ul>
+            <li>Agent identifies undervalued terminals in your supply corridor</li>
+            <li>System sees production + weather + maintenance → suggests forward position</li>
+            <li>Portfolio synergy scoring for acquisition targets</li>
+            <li>Competitive intelligence: detect pipeline tightening, value rail optionality</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 8: The Analogies ═══════ -->
+  <section class="slide" data-title="The Analogies">
+    <div class="slide-inner">
+      <h3>Historical Proof Points</h3>
+      <h1>This pattern has <span class="accent">played out before.</span></h1>
+      <h2>Click each card to see the parallel to our supply chain.</h2>
+      <div class="analogy-grid">
+        <div class="analogy-card" onclick="this.classList.toggle('expanded')">
+          <div class="analogy-icon">&#128674;</div>
+          <h4>The Shipping Container</h4>
+          <div class="analogy-first">First-order: Ports got more efficient</div>
+          <div class="analogy-system">System-level: Reshuffled the entire global economy</div>
+          <div class="analogy-detail">Standardization enabled intermodal transport → reliability broke vertical integration logic → manufacturing moved overseas. Our parallel: AI coordination layer doesn't just automate BOL processing — it creates a supply chain knowledge graph that sees and orchestrates molecule flows in real-time.</div>
+        </div>
+        <div class="analogy-card" onclick="this.classList.toggle('expanded')">
+          <div class="analogy-icon">&#127974;</div>
+          <h4>The SWIFT Network</h4>
+          <div class="analogy-first">Standardized financial messaging between banks</div>
+          <div class="analogy-system">Didn't replace systems — translated between them</div>
+          <div class="analogy-detail">SWIFT created network effects: every new participant made the system more valuable. It became the coordination layer for global finance. The same principle applies to physical commodity flows — a translation layer between operational systems that gains value with each new connection.</div>
+        </div>
+        <div class="analogy-card" onclick="this.classList.toggle('expanded')">
+          <div class="analogy-icon">&#128269;</div>
+          <h4>Amazon / Google</h4>
+          <div class="analogy-first">Didn't own the inventory or the content</div>
+          <div class="analogy-system">Owned the orchestration and matching layer</div>
+          <div class="analogy-detail">They captured disproportionate value through coordination, not ownership. The entity that controls search, matching, and orchestration captures more value than the entities that own the underlying assets. This is the coordination layer thesis applied to information.</div>
+        </div>
+        <div class="analogy-card" onclick="this.classList.toggle('expanded')">
+          <div class="analogy-icon">&#9981;</div>
+          <h4>VAKT Platform</h4>
+          <div class="analogy-first">BP, Shell, Chevron, Total + banks built it together</div>
+          <div class="analogy-system">30% cost reduction, settlement in hours not days</div>
+          <div class="analogy-detail">VAKT built a supply chain graph for financial commodity trading flows. $100M+ invested by Vitol, Trafigura, and Mercuria in similar platforms. They proved the model for financial flows — the same principles now apply to physical and operational flows. "Can't optimize what you can't see."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 9: The Strategic Question ═══════ -->
+  <section class="slide" data-title="The Question">
+    <div class="slide-inner final-section">
+      <h3 style="color:var(--gold);">The Strategic Question</h3>
+      <h1>Will you be the <span class="accent">orchestrator</span> —<br>or will you be <span class="teal">orchestrated?</span></h1>
+      <div class="final-divider"></div>
+      <p class="final-quote">
+        If you don't build or control your own coordination layer, someone else will — and you'll become a node on <em>their</em> network. Trading houses have already figured this out. The question for industrial operators and PE firms is whether they will lead the reshuffle or be reshuffled.
+      </p>
+      <div class="final-cta">
+        <span class="final-badge badge-gold">Control the Coordination Layer</span>
+        <span class="final-badge badge-outline">Capture Disproportionate Value</span>
+      </div>
+      <p style="margin-top:3rem;font-size:0.75rem;color:var(--white-dim);letter-spacing:0.1em;">
+        FRAMEWORK BASED ON "RESHUFFLE" BY SANGEET PAUL CHOUDARY &bull; APPLIED TO REFINED PRODUCTS &amp; BIOFUELS
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const slides = document.querySelectorAll('.slide');
+  const nav = document.getElementById('nav');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let current = 0;
+  const total = slides.length;
+
+  // Build nav dots
+  const sectionTitles = [];
+  slides.forEach((s, i) => {
+    sectionTitles.push(s.dataset.title);
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to ' + s.dataset.title);
+    dot.innerHTML = '<span class="tooltip">' + s.dataset.title + '</span>';
+    dot.addEventListener('click', () => goTo(i));
+    nav.appendChild(dot);
+  });
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= total || idx === current) return;
+    slides[current].classList.remove('active');
+    nav.children[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    nav.children[current].classList.add('active');
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+
+    // Reset layers on section 6 when navigating away and back
+    if (current === 5) { layersRevealed = 0; resetLayers(); }
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+  counter.textContent = '01 / ' + String(total).padStart(2, '0');
+  prevBtn.disabled = true;
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+  });
+
+  // Touch swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 60) { diff > 0 ? goTo(current + 1) : goTo(current - 1); }
+  });
+
+  // ── Section 1: Generate scattered nodes ──
+  const nodeData = [
+    { type: 'refinery', label: 'Refinery', left: '5%', top: '10%' },
+    { type: 'terminal', label: 'Terminal', left: '25%', top: '55%' },
+    { type: 'refinery', label: 'Refinery', left: '15%', top: '70%' },
+    { type: 'truck', label: 'Logistics', left: '42%', top: '15%' },
+    { type: 'terminal', label: 'Terminal', left: '55%', top: '60%' },
+    { type: 'refinery', label: 'Plant', left: '70%', top: '20%' },
+    { type: 'truck', label: 'Distributor', left: '60%', top: '80%' },
+    { type: 'terminal', label: 'Rack', left: '85%', top: '45%' },
+    { type: 'truck', label: 'Retail', left: '35%', top: '80%' },
+    { type: 'refinery', label: 'Blender', left: '80%', top: '75%' },
+  ];
+  const icons = { refinery: '&#9881;', terminal: '&#9646;', truck: '&#9654;' };
+  const container = document.getElementById('nodesContainer');
+  nodeData.forEach((n, i) => {
+    const div = document.createElement('div');
+    div.className = 'node node-' + n.type;
+    div.style.left = n.left;
+    div.style.top = n.top;
+    div.style.transitionDelay = (0.1 + i * 0.12) + 's';
+    div.innerHTML = icons[n.type] + '<span class="node-label">' + n.label + '</span>';
+    container.appendChild(div);
+  });
+  // Dashed disconnected lines
+  for (let i = 0; i < 6; i++) {
+    const line = document.createElement('div');
+    line.className = 'disconnected-line';
+    line.style.left = (10 + Math.random() * 70) + '%';
+    line.style.top = (15 + Math.random() * 60) + '%';
+    line.style.width = (40 + Math.random() * 80) + 'px';
+    line.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+    line.style.transitionDelay = (1 + i * 0.15) + 's';
+    container.appendChild(line);
+  }
+
+  // ── Section 6: Layer reveal on click ──
+  let layersRevealed = 0;
+  const layerBars = document.querySelectorAll('.layer-bar');
+  const layerHint = document.getElementById('layerHint');
+  const totalLayers = layerBars.length;
+
+  function resetLayers() {
+    layerBars.forEach(b => b.classList.remove('revealed'));
+    layerHint.classList.remove('done');
+    layerHint.textContent = 'Click anywhere on this slide to reveal layers';
+  }
+
+  function revealNextLayer() {
+    if (layersRevealed >= totalLayers) return;
+    // Reveal from bottom (Asset = last in DOM) upward
+    const idx = totalLayers - 1 - layersRevealed;
+    layerBars[idx].classList.add('revealed');
+    layersRevealed++;
+    if (layersRevealed >= totalLayers) {
+      layerHint.textContent = 'All six layers revealed';
+      layerHint.classList.add('done');
+    } else {
+      layerHint.textContent = 'Click to reveal layer ' + (layersRevealed + 1) + ' of 6';
+    }
+  }
+
+  // Click anywhere on slide 6 to reveal layers
+  slides[5].addEventListener('click', (e) => {
+    // Ignore if clicking nav buttons
+    if (e.target.closest('.arrow-btn') || e.target.closest('#nav')) return;
+    revealNextLayer();
+  });
+})();
+</script>
+</body>
+</html>
